@@ -1,3 +1,4 @@
+from setting import WINDOW_WIDTH
 from setting import SPEED
 from time import sleep
 from pygame import K_UP
@@ -5,6 +6,7 @@ from setting import COLORS
 from setting import WINDOW_HEIGHT
 import pygame
 from setting import *
+from random import choice , uniform
 
 class Player(pygame.sprite.Sprite):
     def __init__(self, groups):
@@ -29,5 +31,41 @@ class Player(pygame.sprite.Sprite):
         self.direction = int(keys[pygame.K_DOWN]) - int(keys[pygame.K_UP])
 
     def update(self, dt):
-        self.get_direction()
+        self.get_direction() 
         self.move(dt)
+
+class Ball(pygame.sprite.Sprite):
+    def __init__(self , groups , paddle_sprites):
+        super().__init__(groups)
+
+        self.image = pygame.Surface(SIZE['ball'])
+        self.image.fill(COLORS['ball'])
+
+        self.rect = self.image.get_rect(center = (WINDOW_WIDTH /2 , WINDOW_HEIGHT / 2))
+        self.direction = pygame.Vector2(choice((1 , -1)), uniform(0.7 , 0.8)*choice((-1, 1)))
+
+    def move(self , dt):
+        self.rect.center += self.direction * SPEED['ball'] * dt
+
+    def wall_collision(self):
+        if self.rect.top <= 0:
+            self.rect.top = 0
+            self.direction.y *= -1
+
+
+        if self.rect.bottom >= WINDOW_HEIGHT:
+            self.rect.bottom = WINDOW_HEIGHT
+            self.direction.y *= -1
+
+        
+        if self.rect.right >= WINDOW_WIDTH:
+            self.rect.right = WINDOW_WIDTH
+            self.direction.x *= -1
+
+        
+        if self.rect.left <= 0:
+            self.rect.left = 0
+            self.direction.x *= -1
+    def update(self , dt):
+        self.move(dt)
+        self.wall_collision()
