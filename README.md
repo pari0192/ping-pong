@@ -76,5 +76,7 @@ pip install pygame
 
 ## Release
 [![Release](https://img.shields.io/github/v/release/pari0192/ping-pong)](https://github.com/pari0192/ping-pong/releases/latest)
+
+
 ## License
 MIT License © 2026 Pari. Free to use, modify and distribute.
