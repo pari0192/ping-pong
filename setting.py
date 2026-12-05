@@ -10,5 +10,6 @@ COLORS = {
     'paddle shadow' : '#b12521',
     'ball' : '#ee622c',
     'ball' : '#c14f24',
-    'bg' : '#002633'
+    'bg' : '#002633',
+    'bgdetail' : '#004a63'
 }
